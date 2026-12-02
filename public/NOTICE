@@ -1,0 +1,26 @@
+Burkett Studios marketing site (burkettstudios.com)
+NOTICE — third-party and site assets
+
+Operator: Burkett Investments, LLC
+
+Fonts
+- system-ui, -apple-system, "Segoe UI", sans-serif — UI fonts provided by the visitor's operating system and browser. No web font files are loaded from a third-party CDN in styles.css.
+
+Site-created assets
+- public/favicon.svg — simple mark created for this site (Burkett Studios).
+- public/styles.css — studio styles; Copyright Burkett Investments, LLC.
+
+Photography
+- public/team/trey-burkett.jpg
+- public/team/kyle-burkett.jpg
+  TODO(Trey): Confirm copyright and permission to publish (expected: studio-owned portraits of founders).
+
+JavaScript
+- public/site.js — small first-party script (mailto waitlist helper). Not linked from generated HTML pages as of this notice.
+
+Cloudflare Web Analytics (optional, account-level)
+- If enabled, visitors may load static.cloudflareinsights.com/beacon.min.js. See Cloudflare Web Analytics terms and documentation.
+
+No LICENSE file applies to the whole repository unless added separately; this NOTICE covers bundled static assets only.
+
+Last updated: December 2, 2026

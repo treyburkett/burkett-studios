@@ -31,6 +31,8 @@ const diff = spawnSync(
     "public/pulse",
     "public/notes",
     "public/contact",
+    "public/privacy",
+    "public/terms",
     "public/sitemap.xml",
     "public/robots.txt",
     "products.json",

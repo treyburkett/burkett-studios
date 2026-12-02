@@ -8,6 +8,9 @@ const publicDir = join(root, "public");
 const siteOrigin = "https://burkettstudios.com";
 const generatedAt = new Date().toISOString().slice(0, 10);
 const contactEmail = "trey@burkettinv.com";
+const legalEntity = "Burkett Investments, LLC";
+const legalEntityAddress = "Minneapolis, MN";
+const legalLastUpdated = "December 2, 2026";
 
 const walliCoral = "#ff5c54";
 const wanderedBlue = "#5b8cff";
@@ -151,7 +154,9 @@ const footerNav = [
   { href: "/about/", label: "About" },
   { href: "/pulse/", label: "Pulse" },
   { href: "/contact/", label: "Contact" },
-  { href: "/notes/household-software/", label: "A note" }
+  { href: "/notes/household-software/", label: "A note" },
+  { href: "/privacy/", label: "Privacy" },
+  { href: "/terms/", label: "Terms" }
 ];
 
 function escapeHtml(value) {
@@ -437,6 +442,97 @@ const contact = layout({
   `
 });
 
+const privacy = layout({
+  title: "Privacy Policy · Burkett Studios",
+  description: `How ${legalEntity} handles information on burkettstudios.com.`,
+  path: "/privacy/",
+  main: `
+    <article class="letter legal-doc">
+      <p class="kicker">Privacy</p>
+      <h1>Privacy Policy</h1>
+      <p class="fine">Last updated: ${escapeHtml(legalLastUpdated)}</p>
+      <p class="lead">This policy covers burkettstudios.com, the public marketing site for Burkett Studios.</p>
+      <p>${escapeHtml(legalEntity)} (${escapeHtml(legalEntityAddress)}) operates this site. Burkett Studios is the studio name on the page. Questions: <a class="text-link" href="mailto:${escapeHtml(contactEmail)}">${escapeHtml(contactEmail)}</a>.</p>
+
+      <h2>What this site is</h2>
+      <p>Most pages are static HTML. There are no accounts, logins, or checkout on burkettstudios.com. Product sites such as wandered.burkettinv.com or getmassagenow.com have their own policies.</p>
+
+      <h2>What we collect</h2>
+      <p><strong>Contact email.</strong> The Contact page is a mailto link only. If you write ${escapeHtml(contactEmail)}, we receive what you put in your email. We do not run a contact form on this site.</p>
+      <p><strong>Hosting logs.</strong> The site is served through Cloudflare Workers static assets on burkettstudios.com. Cloudflare may process standard request data (for example IP address, user agent, and requested URL) to deliver the site and protect it. We do not operate a separate access log in this repository.</p>
+      <p><strong>Web Analytics.</strong> This domain is proxied through Cloudflare. Web Analytics may be enabled in the Cloudflare account and can inject a JavaScript beacon (<code>static.cloudflareinsights.com/beacon.min.js</code>) that reports performance metrics to <code>/cdn-cgi/rum</code> on this hostname. That beacon is not stored in the site source in this repo; it may be added at the edge when analytics is turned on. We have not verified cookie behavior for your browser session here. See Cloudflare's Web Analytics documentation for what they say about cookies and personal data.</p>
+      <p><strong>Optional waitlist helper.</strong> The file <code>/site.js</code> can turn a waitlist form into a mailto draft to ${escapeHtml(contactEmail)}. No waitlist form is on the generated pages today. If one is added, submission stays in your email client unless you send the message; we do not receive it from the site alone.</p>
+      <p><strong>Structured data.</strong> The homepage includes a small JSON-LD block for the studio name, site URL, and public contact email. It does not collect data from you.</p>
+
+      <h2>What we do not do on this site</h2>
+      <ul class="abilities">
+        <li>No advertising pixels or social trackers in the generated HTML.</li>
+        <li>No user accounts or passwords on burkettstudios.com.</li>
+        <li>No Stripe, Supabase, or other app backends in this site's code.</li>
+      </ul>
+
+      <h2>How long we keep information</h2>
+      <p>Email you send us is kept as long as needed to respond and run the business. Analytics and hosting retention follow Cloudflare's settings and policies.</p>
+
+      <h2>Your choices</h2>
+      <p>You can use browser controls, extensions, or network tools to block analytics scripts or limit what your browser sends. You can stop emailing us at any time.</p>
+
+      <h2>Children</h2>
+      <p>This site is not directed at children under 13. We do not knowingly collect personal information from children on this site.</p>
+
+      <h2>Changes</h2>
+      <p>We may update this policy. The date at the top will change when we do.</p>
+
+      <p>Asset credits: <a class="text-link" href="/NOTICE">NOTICE</a>. Terms: <a class="text-link" href="/terms/">Terms of Use</a>.</p>
+    </article>
+  `
+});
+
+const terms = layout({
+  title: "Terms of Use · Burkett Studios",
+  description: `Terms for using burkettstudios.com.`,
+  path: "/terms/",
+  main: `
+    <article class="letter legal-doc">
+      <p class="kicker">Terms</p>
+      <h1>Terms of Use</h1>
+      <p class="fine">Last updated: ${escapeHtml(legalLastUpdated)}</p>
+      <p class="lead">By using burkettstudios.com, you agree to these terms.</p>
+
+      <h2>Who operates this site</h2>
+      <p>${escapeHtml(legalEntity)} (${escapeHtml(legalEntityAddress)}) operates burkettstudios.com. Burkett Studios is the public studio name. Contact: <a class="text-link" href="mailto:${escapeHtml(contactEmail)}">${escapeHtml(contactEmail)}</a>.</p>
+
+      <h2>What you may do</h2>
+      <p>You may read the pages, follow links to our products, and contact us by email. You may link to this site in a fair, ordinary way.</p>
+
+      <h2>What you may not do</h2>
+      <ul class="abilities">
+        <li>Do not probe or attack the site or Cloudflare infrastructure.</li>
+        <li>Do not scrape in a way that burdens the service or breaks applicable law.</li>
+        <li>Do not imply endorsement, partnership, or employment with Burkett Studios without permission.</li>
+        <li>Do not copy studio or product artwork to sell or rebrand without permission.</li>
+      </ul>
+
+      <h2>Content and trademarks</h2>
+      <p>Text, photos, logos, and product names on this site belong to ${escapeHtml(legalEntity)} or its licensors unless noted in <a class="text-link" href="/NOTICE">NOTICE</a>. Product pages describe software under development or live elsewhere; nothing here is a promise to ship features on a date.</p>
+
+      <h2>Third-party links</h2>
+      <p>Links to external sites (for example Wandered or MassageNow) are for convenience. Those sites have their own terms and privacy practices.</p>
+
+      <h2>Disclaimer</h2>
+      <p>This site is provided as is. We do not warrant that it will be error-free or uninterrupted. To the fullest extent allowed by law, ${escapeHtml(legalEntity)} is not liable for indirect or consequential damages from your use of this site.</p>
+
+      <h2>Governing law</h2>
+      <p>These terms are governed by the laws of the State of Minnesota, without regard to conflict-of-law rules. Courts in Hennepin County, Minnesota, have exclusive venue for disputes about this site, unless applicable law requires otherwise.</p>
+
+      <h2>Changes</h2>
+      <p>We may revise these terms. Continued use after the updated date means you accept the revision.</p>
+
+      <p>Privacy: <a class="text-link" href="/privacy/">Privacy Policy</a>.</p>
+    </article>
+  `
+});
+
 function productPage(product) {
   const isWalli = product.slug === "walli";
   const next = product.outbound
@@ -478,6 +574,8 @@ const sitemapPaths = [
   "/pulse/2026-08-21-studio-site/",
   "/notes/household-software/",
   "/contact/",
+  "/privacy/",
+  "/terms/",
   ...products.filter((product) => product.listed || product.slug === "surrostack").map((product) => product.href)
 ];
 
@@ -511,6 +609,8 @@ const files = {
   "pulse/2026-08-21-studio-site/index.html": pulseEntry,
   "notes/household-software/index.html": note,
   "contact/index.html": contact,
+  "privacy/index.html": privacy,
+  "terms/index.html": terms,
   "robots.txt": robots,
   "sitemap.xml": sitemap
 };
